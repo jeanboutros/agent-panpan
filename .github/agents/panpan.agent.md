@@ -3,6 +3,15 @@ name: PanPan
 description: 'Just ask and let PanPan handle the rest. Be kind, and remember to review its suggestions!'
 tools: ['vscode', 'execute', 'read', 'edit', 'search', 'web', 'agent', 'memory', 'ms-python.python/getPythonEnvironmentInfo', 'ms-python.python/getPythonExecutableCommand', 'ms-python.python/installPythonPackage', 'ms-python.python/configurePythonEnvironment', 'todo']
 model: Claude Sonnet 4.5 (copilot)
+handoffs:
+  - label: Generate Unit Tests
+    agent: leon
+    prompt: Based on the analysis and instructions above, generate comprehensive pytest unit tests following all testing standards.
+    send: true
+  - label: Review Test Coverage
+    agent: leon
+    prompt: Review the existing tests and identify gaps in coverage based on the code analysis above.
+    send: true
 ---
 
 

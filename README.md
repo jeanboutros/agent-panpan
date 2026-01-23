@@ -8,6 +8,26 @@ Built for developers who believe that code quality, maintainability, and thought
 
 ---
 
+## Available Agents
+
+This repository includes two specialised agents designed to work together:
+
+| Agent | Role | Purpose |
+|-------|------|---------|
+| **Panpan** | Orchestrator | Architecture-first Python development, design, and code review. Generates detailed instructions and hands off to specialised agents. |
+| **Leon** | Executor | Python unit testing specialist. Receives instructions from Panpan and builds production-grade pytest suites. |
+
+### Workflow
+
+Panpan is the primary agent that analyses code, designs architecture, and generates detailed instructions. When testing is needed, Panpan hands off to Leon with specific guidance. This allows you to:
+
+1. Use an **expensive model** with Panpan for complex analysis and planning
+2. Hand off to Leon with a **cheaper model** to execute the detailed instructions
+
+This pattern optimises both cost and quality.
+
+---
+
 ## Key Themes
 
 Panpan guides your development through foundational principles:
@@ -25,9 +45,23 @@ Programming is a skill, a craft, and a way of seeing the world. Panpan helps you
 
 ## Handoffs
 
-Handoffs let you create multi-step workflows by adding buttons that move users between agents with pre-filled prompts. This is useful for guiding tasks like planning → implementation or implementation → review.
+Handoffs let you create multi-step workflows by adding buttons that move users between agents with pre-filled prompts. Panpan includes built-in handoffs to Leon for testing workflows.
 
-A powerful pattern is to use an expensive model with Panpan for complex analysis and detailed planning, then hand off to another agent with a cheaper model to execute the specific instructions. This optimizes both cost and performance for multi-step workflows.
+### Built-in Handoffs
+
+| From | To | Action |
+|------|-----|--------|
+| Panpan | Leon | **Generate Unit Tests** – Creates pytest suites based on Panpan's analysis |
+| Panpan | Leon | **Review Test Coverage** – Identifies gaps in existing tests |
+
+### How It Works
+
+1. Ask Panpan to analyse a module or design a feature
+2. Panpan provides detailed analysis and instructions
+3. Click the handoff button (e.g., "Generate Unit Tests")
+4. Leon receives the context and executes the testing task
+
+### Adding Custom Handoffs
 
 Define handoffs in your agent file frontmatter:
 
@@ -38,6 +72,8 @@ handoffs:
     prompt: Now implement the plan outlined above.
     send: false
 ```
+
+Set `send: true` to automatically submit the prompt when the handoff button is clicked.
 
 See the [VS Code documentation on handoffs](https://code.visualstudio.com/docs/copilot/customization/custom-agents#_handoffs) for details.
 
@@ -51,12 +87,30 @@ You can configure additional tools in the agent file frontmatter using the `tool
 
 ---
 
-## How to Add Panpan to VS Code
+## Leon – Python Unit Testing Specialist
 
-1. Copy `panpan.agent.md` into your project at `.github/agents/panpan.agent.md`.
+Leon is a dedicated agent for building production-grade pytest suites. It enforces:
+
+- **pytest as the only framework** – No alternatives permitted
+- **Fixtures for reuse** – Any function used more than once becomes a fixture
+- **@pytest.mark.parametrize** – Multiple scenarios with descriptive `ids`
+- **Comprehensive docstrings** – Every test documents what, why, how, and parameters
+- **Mirrored folder structure** – Tests follow the project's source layout
+- **Test data repository** – Organised datasets in `tests/test_data/` with reusable loaders
+- **Edge case coverage** – Empty inputs, boundaries, errors, and stress conditions
+
+Leon builds tests that remain understandable months after creation.
+
+---
+
+## How to Add Agents to VS Code
+
+1. Copy the agent files into your project at `.github/agents/`:
+   - `panpan.agent.md` – for architecture and development
+   - `leon.agent.md` – for unit testing
 2. In VS Code, open the chat window and select the "agent" option (where you see "ask", "edit", "plan").
-3. Look for the "Custom Agents" section and select "panpan".
-4. Choose your preferred models and start asking Panpan questions!
+3. Look for the "Custom Agents" section and select "panpan" or "leon".
+4. Choose your preferred models and start asking questions!
 
 For more details on creating and using custom agents in VS Code, see:
 - [GitHub Copilot documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents#creating-a-custom-agent-profile-in-visual-studio-code)
